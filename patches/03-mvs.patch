@@ -1,0 +1,136 @@
+Compile with GCC 3.2.3 and PDPCLIB.
+
+config.h comes first everywhere, because it defines the 8 character names.
+No sys/types.h, unistd.h, write().  The scanner reads line by line, so that
+read() gets its data from SYSIN.  read() ends at end of file.  Use the getopt
+of this package also where the C library has one.  Fixes a typo in proto.h.
+
+--- a/h/bcdefs.h
++++ b/h/bcdefs.h
+@@ -33,7 +33,9 @@
+ 
+ /* Standard includes for all files. */
+ #include <stdio.h>
++#ifndef __MVS__
+ #include <sys/types.h>
++#endif
+ #include <ctype.h>
+ #ifdef HAVE_STRING_H
+ #include <string.h>
+--- a/h/proto.h
++++ b/h/proto.h
+@@ -141,6 +141,6 @@
+ #endif
+ 
+ /* Other things... */
+-#ifndef HAVE_UNISTD_H
+-(int getopt (int, char *[], CONST char *);
++#if !defined(HAVE_UNISTD_H) && !defined(__MVS__)
++int getopt (int, char *[], CONST char *);
+ #endif
+--- a/src/execute.c
++++ b/src/execute.c
+@@ -588,6 +588,9 @@
+         }
+     }
+ 
++  if (in_ch == EOF)
++    return (':');
++
+   /* Classify and preprocess the input character. */
+   if (isdigit(in_ch))
+     return (in_ch - '0');
+--- a/src/getopt.c
++++ b/src/getopt.c
+@@ -29,9 +29,7 @@
+ # define _NO_PROTO
+ #endif
+ 
+-#ifdef HAVE_CONFIG_H
+-# include <config.h>
+-#endif
++#include "config.h"
+ 
+ #include <stdio.h>
+ 
+@@ -44,7 +42,8 @@
+    it is simpler to just do this in the source for each such file.  */
+ 
+ #define GETOPT_INTERFACE_VERSION 2
+-#if !defined _LIBC && defined __GLIBC__ && __GLIBC__ >= 2
++#if !defined _LIBC && defined __GLIBC__ && __GLIBC__ >= 2 && !defined \
++  BC_OWN_GETOPT
+ # include <gnu-versions.h>
+ # if _GNU_GETOPT_INTERFACE_VERSION == GETOPT_INTERFACE_VERSION
+ #  define ELIDE_CODE
+--- a/src/getopt1.c
++++ b/src/getopt1.c
+@@ -19,9 +19,7 @@
+    with this program; if not, write to the Free Software Foundation,
+    Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301  USA.  */
+ 
+-#ifdef HAVE_CONFIG_H
+-#include <config.h>
+-#endif
++#include "config.h"
+ 
+ #ifdef _LIBC
+ # include <getopt.h>
+@@ -40,7 +38,8 @@
+    it is simpler to just do this in the source for each such file.  */
+ 
+ #define GETOPT_INTERFACE_VERSION 2
+-#if !defined _LIBC && defined __GLIBC__ && __GLIBC__ >= 2
++#if !defined _LIBC && defined __GLIBC__ && __GLIBC__ >= 2 && !defined \
++  BC_OWN_GETOPT
+ #include <gnu-versions.h>
+ #if _GNU_GETOPT_INTERFACE_VERSION == GETOPT_INTERFACE_VERSION
+ #define ELIDE_CODE
+--- a/src/main.c
++++ b/src/main.c
+@@ -353,11 +353,11 @@
+ {
+ #ifdef DONTEXIT
+   int save = errno;
+-  write (1, "\n(interrupt) use quit to exit.\n", 31);
++  fputs ("\n(interrupt) use quit to exit.\n", stdout);
+   signal (SIGINT, use_quit);
+   errno = save;
+ #else
+-  write (1, "\n(interrupt) Exiting bc.\n", 26);
++  fputs ("\n(interrupt) Exiting bc.\n", stdout);
+   bc_exit(0);
+ #endif
+ }
+--- a/src/number.c
++++ b/src/number.c
+@@ -31,8 +31,8 @@
+ *************************************************************************/
+ 
+ #include <stdio.h>
+-#include <config.h>
+-#include <number.h>
++#include "config.h"
++#include "number.h"
+ #include <assert.h>
+ #ifdef HAVE_STDLIB_H
+ #include <stdlib.h>
+--- a/src/scan.c
++++ b/src/scan.c
+@@ -1,3 +1,4 @@
++#include "config.h"
+ 
+ 
+ #define  YY_INT_ALIGNED short int
+@@ -902,6 +903,11 @@
+         while ( (result = read( fileno(yyin), (char *) buf, max_size )) < 0 ) \
+             if (errno != EINTR) \
+                 YY_FATAL_ERROR( "read() in flex scanner failed" );
++#ifdef __MVS__
++#undef  YY_INPUT
++#define YY_INPUT(buf,result,max_size) \
++        result = mvsinput( yyin, buf, max_size );
++#endif
+ #endif
+ 
+ 

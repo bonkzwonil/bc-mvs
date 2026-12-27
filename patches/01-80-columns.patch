@@ -1,0 +1,929 @@
+Wrap long lines: source members have 80 columns.  Layout only.
+
+--- a/h/libmath.h
++++ b/h/libmath.h
+@@ -30,7 +30,8 @@
+ "K.785398163397448309615660845819875721049292349843776455243736",
+ ":l12:/RN6:N3:l5:K.2:=Z7:l2:K25:{Z8:K.1973955598498807583700497",
+ ":l12:/RN8:l2:K40:{Z9:K.1973955598498807583700497651947902934475",
+-":l12:/RN9:l2:K60:{Z10:K.197395559849880758370049765194790293447585103787852101517688",
++":l12:/RN9:l2:K60:{Z10:K.1973955598498807583700497651947902934475851037878521"
++  "01517688",
+ ":l12:/RN10:N7:l2:s15:pl5:K.2:>Z11:l15:K5:+s2:pK.2:C4,0:s6:pN11:",
+ "l15:K3:+s2:pN12:l5:K.2:>Z13:l10:1+s10:pl5:K.2:-1l5:K.2:*+/s5:",
+ "pJ12:N13:l5:s13:s14:pl5:nl5:*s16:pK3:s11:pN15:1B16:J14:N17:l11:",
+--- a/h/number.h
++++ b/h/number.h
+@@ -1,6 +1,7 @@
+ /* number.h: Arbitrary precision numbers header file. */
+ /*
+-    Copyright (C) 1991, 1992, 1993, 1994, 1997, 2000, 2012-2017 Free Software Foundation, Inc.
++    Copyright (C) 1991, 1992, 1993, 1994, 1997, 2000, 2012-2017 Free Software
++      Foundation, Inc.
+ 
+     This program is free software; you can redistribute it and/or modify
+     it under the terms of the GNU General Public License as published by
+--- a/src/bc.c
++++ b/src/bc.c
+@@ -484,7 +484,8 @@
+ #endif
+ 
+ /* Suppress an incorrect diagnostic about yylval being uninitialized.  */
+-#if defined __GNUC__ && ! defined __ICC && 406 <= __GNUC__ * 100 + __GNUC_MINOR__
++#if defined __GNUC__ && ! defined __ICC && 406 <= __GNUC__ * 100 + \
++  __GNUC_MINOR__
+ # if __GNUC__ * 100 + __GNUC_MINOR__ < 407
+ #  define YY_IGNORE_MAYBE_UNINITIALIZED_BEGIN                           \
+     _Pragma ("GCC diagnostic push")                                     \
+@@ -1044,7 +1045,8 @@
+       88,    88,    88
+ };
+ 
+-/* YYR2[RULE-NUM] -- Number of symbols on the right-hand side of rule RULE-NUM.  */
++/* YYR2[RULE-NUM] -- Number of symbols on the right-hand side of rule
++  RULE-NUM.  */
+ static const yytype_int8 yyr2[] =
+ {
+        0,     2,     0,     2,     2,     1,     2,     0,     1,     0,
+@@ -1385,7 +1387,7 @@
+         yy_state_t *yyss1 = yyss;
+         union yyalloc *yyptr =
+           YY_CAST (union yyalloc *,
+-                   YYSTACK_ALLOC (YY_CAST (YYSIZE_T, YYSTACK_BYTES (yystacksize))));
++         YYSTACK_ALLOC (YY_CAST (YYSIZE_T, YYSTACK_BYTES (yystacksize))));
+         if (! yyptr)
+           YYNOMEM;
+         YYSTACK_RELOCATE (yyss_alloc, yyss);
+@@ -1646,7 +1648,7 @@
+                               if (!((yyvsp[-1].i_value) & EX_EMPTY))
+                                 generate ("p");
+                               (yyvsp[-1].i_value) = next_label++;
+-                              snprintf (genstr, genlen, "N%1d:", (yyvsp[-1].i_value));
++               snprintf (genstr, genlen, "N%1d:", (yyvsp[-1].i_value));
+                               generate (genstr);
+                             }
+     break;
+@@ -1655,9 +1657,9 @@
+                             {
+                               if ((yyvsp[-1].i_value) & EX_VOID)
+                                 yyerror ("second expression is void");
+-                              if ((yyvsp[-1].i_value) & EX_EMPTY ) generate ("1");
++               if ((yyvsp[-1].i_value) & EX_EMPTY ) generate ("1");
+                               (yyvsp[-1].i_value) = next_label++;
+-                              snprintf (genstr, genlen, "B%1d:J%1d:", (yyvsp[-1].i_value),
++               snprintf (genstr, genlen, "B%1d:J%1d:", (yyvsp[-1].i_value),
+                                         break_label);
+                               generate (genstr);
+                               (yyval.i_value) = continue_label;
+@@ -1675,14 +1677,17 @@
+                               if ((yyvsp[-1].i_value) & EX_VOID)
+                                 yyerror ("third expression is void");
+                               if ((yyvsp[-1].i_value) & EX_EMPTY)
+-                                snprintf (genstr, genlen, "J%1d:N%1d:", (yyvsp[-7].i_value), (yyvsp[-4].i_value));
++                                snprintf (genstr, genlen, "J%1d:N%1d:",
++                    (yyvsp[-7].i_value), (yyvsp[-4].i_value));
+                               else
+-                                snprintf (genstr, genlen, "pJ%1d:N%1d:", (yyvsp[-7].i_value), (yyvsp[-4].i_value));
++                                snprintf (genstr, genlen, "pJ%1d:N%1d:",
++                    (yyvsp[-7].i_value), (yyvsp[-4].i_value));
+                               generate (genstr);
+                             }
+     break;
+ 
+-  case 34: /* statement: For $@1 '(' opt_expression ';' $@2 opt_expression ';' @3 opt_expression ')' $@4 opt_newline statement  */
++  case 34: /* statement: For $@1 '(' opt_expression ';' $@2 opt_expression
++    ';' @3 opt_expression ')' $@4 opt_newline statement  */
+                             {
+                               snprintf (genstr, genlen, "J%1d:N%1d:",
+                                        continue_label, break_label);
+@@ -1703,7 +1708,8 @@
+                             }
+     break;
+ 
+-  case 36: /* statement: If '(' expression ')' $@5 opt_newline statement opt_else  */
++  case 36: /* statement: If '(' expression ')' $@5 opt_newline statement
++    opt_else  */
+                             {
+                               snprintf (genstr, genlen, "N%1d:", if_label);
+                               generate (genstr);
+@@ -1732,7 +1738,8 @@
+                             }
+     break;
+ 
+-  case 39: /* statement: While $@6 '(' expression $@7 ')' opt_newline statement  */
++  case 39: /* statement: While $@6 '(' expression $@7 ')' opt_newline
++    statement  */
+                             {
+                               snprintf (genstr, genlen, "J%1d:N%1d:",
+                                         continue_label, break_label);
+@@ -1770,7 +1777,7 @@
+                             {
+                               ct_warn ("else clause in if statement");
+                               (yyvsp[0].i_value) = next_label++;
+-                              snprintf (genstr, genlen, "J%d:N%1d:", (yyvsp[0].i_value),
++               snprintf (genstr, genlen, "J%d:N%1d:", (yyvsp[0].i_value),
+                                         if_label);
+                               generate (genstr);
+                               if_label = (yyvsp[0].i_value);
+@@ -1780,7 +1787,7 @@
+   case 50: /* $@10: %empty  */
+                             { char *params, *autos;
+                               /* Check auto list against parameter list? */
+-                              check_params ((yyvsp[-5].a_value),(yyvsp[0].a_value));
++               check_params ((yyvsp[-5].a_value),(yyvsp[0].a_value));
+                               params = arg_str ((yyvsp[-5].a_value));
+                               autos  = arg_str ((yyvsp[0].a_value));
+                               set_genstr_size (30 + strlen (params)
+@@ -1797,7 +1804,8 @@
+                             }
+     break;
+ 
+-  case 51: /* function: Define opt_void NAME '(' opt_parameter_list ')' opt_newline '{' required_eol opt_auto_define_list $@10 statement_list '}'  */
++  case 51: /* function: Define opt_void NAME '(' opt_parameter_list ')'
++  opt_newline '{' required_eol opt_auto_define_list $@10 statement_list '}'  */
+                             {
+                               generate ("0R]");
+                               next_label = (yyvsp[-12].i_value);
+@@ -1833,41 +1841,49 @@
+     break;
+ 
+   case 59: /* define_list: NAME  */
+-                            { (yyval.a_value) = nextarg (NULL, lookup ((yyvsp[0].s_value),SIMPLE), FALSE);}
++                            { (yyval.a_value) = nextarg (NULL, lookup
++                    ((yyvsp[0].s_value),SIMPLE), FALSE);}
+     break;
+ 
+   case 60: /* define_list: NAME '[' ']'  */
+-                            { (yyval.a_value) = nextarg (NULL, lookup ((yyvsp[-2].s_value),ARRAY), FALSE); }
++                            { (yyval.a_value) = nextarg (NULL, lookup
++                    ((yyvsp[-2].s_value),ARRAY), FALSE); }
+     break;
+ 
+   case 61: /* define_list: '*' NAME '[' ']'  */
+-                            { (yyval.a_value) = nextarg (NULL, lookup ((yyvsp[-2].s_value),ARRAY), TRUE);
++                            { (yyval.a_value) = nextarg (NULL, lookup
++                    ((yyvsp[-2].s_value),ARRAY), TRUE);
+                               ct_warn ("Call by variable arrays");
+                             }
+     break;
+ 
+   case 62: /* define_list: '&' NAME '[' ']'  */
+-                            { (yyval.a_value) = nextarg (NULL, lookup ((yyvsp[-2].s_value),ARRAY), TRUE);
++                            { (yyval.a_value) = nextarg (NULL, lookup
++                    ((yyvsp[-2].s_value),ARRAY), TRUE);
+                               ct_warn ("Call by variable arrays");
+                             }
+     break;
+ 
+   case 63: /* define_list: define_list ',' NAME  */
+-                            { (yyval.a_value) = nextarg ((yyvsp[-2].a_value), lookup ((yyvsp[0].s_value),SIMPLE), FALSE); }
++                            { (yyval.a_value) = nextarg ((yyvsp[-2].a_value),
++                    lookup ((yyvsp[0].s_value),SIMPLE), FALSE); }
+     break;
+ 
+   case 64: /* define_list: define_list ',' NAME '[' ']'  */
+-                            { (yyval.a_value) = nextarg ((yyvsp[-4].a_value), lookup ((yyvsp[-2].s_value),ARRAY), FALSE); }
++                            { (yyval.a_value) = nextarg ((yyvsp[-4].a_value),
++                    lookup ((yyvsp[-2].s_value),ARRAY), FALSE); }
+     break;
+ 
+   case 65: /* define_list: define_list ',' '*' NAME '[' ']'  */
+-                            { (yyval.a_value) = nextarg ((yyvsp[-5].a_value), lookup ((yyvsp[-2].s_value),ARRAY), TRUE);
++                            { (yyval.a_value) = nextarg ((yyvsp[-5].a_value),
++                    lookup ((yyvsp[-2].s_value),ARRAY), TRUE);
+                               ct_warn ("Call by variable arrays");
+                             }
+     break;
+ 
+   case 66: /* define_list: define_list ',' '&' NAME '[' ']'  */
+-                            { (yyval.a_value) = nextarg ((yyvsp[-5].a_value), lookup ((yyvsp[-2].s_value),ARRAY), TRUE);
++                            { (yyval.a_value) = nextarg ((yyvsp[-5].a_value),
++                    lookup ((yyvsp[-2].s_value),ARRAY), TRUE);
+                               ct_warn ("Call by variable arrays");
+                             }
+     break;
+@@ -1901,7 +1917,7 @@
+                                 ct_warn ("comparison in argument");
+                               if ((yyvsp[0].i_value) & EX_VOID)
+                                 yyerror ("void argument");
+-                              (yyval.a_value) = nextarg ((yyvsp[-2].a_value),0,FALSE);
++               (yyval.a_value) = nextarg ((yyvsp[-2].a_value),0,FALSE);
+                             }
+     break;
+ 
+@@ -1910,7 +1926,7 @@
+                               snprintf (genstr, genlen, "K%d:",
+                                         -lookup ((yyvsp[-2].s_value),ARRAY));
+                               generate (genstr);
+-                              (yyval.a_value) = nextarg ((yyvsp[-4].a_value),1,FALSE);
++               (yyval.a_value) = nextarg ((yyvsp[-4].a_value),1,FALSE);
+                             }
+     break;
+ 
+@@ -1935,13 +1951,13 @@
+                               if ((yyvsp[0].i_value) & EX_COMP)
+                                 ct_warn ("comparison in return expression");
+                               if (!((yyvsp[0].i_value) & EX_PAREN))
+-                                ct_warn ("return expression requires parenthesis");
++                ct_warn ("return expression requires parenthesis");
+                               if ((yyvsp[0].i_value) & EX_VOID)
+                                 yyerror("return requires non-void expression");
+                               if (cur_func == -1)
+                                 yyerror("Return outside of a function.");
+                               else if (functions[cur_func].f_void)
+-                                yyerror("Return expression in a void function.");
++                yyerror("Return expression in a void function.");
+                             }
+     break;
+ 
+@@ -1950,9 +1966,9 @@
+                               if ((yyvsp[0].c_value) != '=')
+                                 {
+                                   if ((yyvsp[-1].i_value) < 0)
+-                                    snprintf (genstr, genlen, "DL%d:", -(yyvsp[-1].i_value));
++                  snprintf (genstr, genlen, "DL%d:", -(yyvsp[-1].i_value));
+                                   else
+-                                    snprintf (genstr, genlen, "l%d:", (yyvsp[-1].i_value));
++                  snprintf (genstr, genlen, "l%d:", (yyvsp[-1].i_value));
+                                   generate (genstr);
+                                 }
+                             }
+@@ -1966,13 +1982,13 @@
+                                 yyerror("Assignment of a void expression");
+                               if ((yyvsp[-2].c_value) != '=')
+                                 {
+-                                  snprintf (genstr, genlen, "%c", (yyvsp[-2].c_value));
++                 snprintf (genstr, genlen, "%c", (yyvsp[-2].c_value));
+                                   generate (genstr);
+                                 }
+                               if ((yyvsp[-3].i_value) < 0)
+-                                snprintf (genstr, genlen, "S%d:", -(yyvsp[-3].i_value));
++                snprintf (genstr, genlen, "S%d:", -(yyvsp[-3].i_value));
+                               else
+-                                snprintf (genstr, genlen, "s%d:", (yyvsp[-3].i_value));
++                snprintf (genstr, genlen, "s%d:", (yyvsp[-3].i_value));
+                               generate (genstr);
+                               (yyval.i_value) = EX_ASSGN;
+                             }
+@@ -1982,18 +1998,21 @@
+                             {
+                               ct_warn("&& operator");
+                               (yyvsp[0].i_value) = next_label++;
+-                              snprintf (genstr, genlen, "DZ%d:p", (yyvsp[0].i_value));
++               snprintf (genstr, genlen, "DZ%d:p", (yyvsp[0].i_value));
+                               generate (genstr);
+                             }
+     break;
+ 
+   case 80: /* expression: expression AND $@12 expression  */
+                             {
+-                              if (((yyvsp[-3].i_value) & EX_VOID) || ((yyvsp[0].i_value) & EX_VOID))
++                              if (((yyvsp[-3].i_value) & EX_VOID) ||
++                    ((yyvsp[0].i_value) & EX_VOID))
+                                 yyerror ("void expression with &&");
+-                              snprintf (genstr, genlen, "DZ%d:p1N%d:", (yyvsp[-2].i_value), (yyvsp[-2].i_value));
++                              snprintf (genstr, genlen, "DZ%d:p1N%d:",
++                    (yyvsp[-2].i_value), (yyvsp[-2].i_value));
+                               generate (genstr);
+-                              (yyval.i_value) = ((yyvsp[-3].i_value) | (yyvsp[0].i_value)) & ~EX_PAREN;
++                              (yyval.i_value) = ((yyvsp[-3].i_value) |
++                    (yyvsp[0].i_value)) & ~EX_PAREN;
+                             }
+     break;
+ 
+@@ -2001,7 +2020,7 @@
+                             {
+                               ct_warn("|| operator");
+                               (yyvsp[0].i_value) = next_label++;
+-                              snprintf (genstr, genlen, "B%d:", (yyvsp[0].i_value));
++               snprintf (genstr, genlen, "B%d:", (yyvsp[0].i_value));
+                               generate (genstr);
+                             }
+     break;
+@@ -2009,13 +2028,15 @@
+   case 82: /* expression: expression OR $@13 expression  */
+                             {
+                               int tmplab;
+-                              if (((yyvsp[-3].i_value) & EX_VOID) || ((yyvsp[0].i_value) & EX_VOID))
++                              if (((yyvsp[-3].i_value) & EX_VOID) ||
++                    ((yyvsp[0].i_value) & EX_VOID))
+                                 yyerror ("void expression with ||");
+                               tmplab = next_label++;
+                               snprintf (genstr, genlen, "B%d:0J%d:N%d:1N%d:",
+-                                       (yyvsp[-2].i_value), tmplab, (yyvsp[-2].i_value), tmplab);
++                   (yyvsp[-2].i_value), tmplab, (yyvsp[-2].i_value), tmplab);
+                               generate (genstr);
+-                              (yyval.i_value) = ((yyvsp[-3].i_value) | (yyvsp[0].i_value)) & ~EX_PAREN;
++                              (yyval.i_value) = ((yyvsp[-3].i_value) |
++                    (yyvsp[0].i_value)) & ~EX_PAREN;
+                             }
+     break;
+ 
+@@ -2031,7 +2052,8 @@
+ 
+   case 84: /* expression: expression REL_OP expression  */
+                             {
+-                              if (((yyvsp[-2].i_value) & EX_VOID) || ((yyvsp[0].i_value) & EX_VOID))
++                              if (((yyvsp[-2].i_value) & EX_VOID) ||
++                    ((yyvsp[0].i_value) & EX_VOID))
+                                 yyerror ("void expression with comparison");
+                               (yyval.i_value) = EX_REG | EX_COMP;
+                               switch (*((yyvsp[-1].s_value)))
+@@ -2064,55 +2086,67 @@
+ 
+   case 85: /* expression: expression '+' expression  */
+                             {
+-                              if (((yyvsp[-2].i_value) & EX_VOID) || ((yyvsp[0].i_value) & EX_VOID))
++                              if (((yyvsp[-2].i_value) & EX_VOID) ||
++                    ((yyvsp[0].i_value) & EX_VOID))
+                                 yyerror ("void expression with +");
+                               generate ("+");
+-                              (yyval.i_value) = ((yyvsp[-2].i_value) | (yyvsp[0].i_value)) & ~EX_PAREN;
++                              (yyval.i_value) = ((yyvsp[-2].i_value) |
++                    (yyvsp[0].i_value)) & ~EX_PAREN;
+                             }
+     break;
+ 
+   case 86: /* expression: expression '-' expression  */
+                             {
+-                              if (((yyvsp[-2].i_value) & EX_VOID) || ((yyvsp[0].i_value) & EX_VOID))
++                              if (((yyvsp[-2].i_value) & EX_VOID) ||
++                    ((yyvsp[0].i_value) & EX_VOID))
+                                 yyerror ("void expression with -");
+                               generate ("-");
+-                              (yyval.i_value) = ((yyvsp[-2].i_value) | (yyvsp[0].i_value)) & ~EX_PAREN;
++                              (yyval.i_value) = ((yyvsp[-2].i_value) |
++                    (yyvsp[0].i_value)) & ~EX_PAREN;
+                             }
+     break;
+ 
+   case 87: /* expression: expression '*' expression  */
+                             {
+-                              if (((yyvsp[-2].i_value) & EX_VOID) || ((yyvsp[0].i_value) & EX_VOID))
++                              if (((yyvsp[-2].i_value) & EX_VOID) ||
++                    ((yyvsp[0].i_value) & EX_VOID))
+                                 yyerror ("void expression with *");
+                               generate ("*");
+-                              (yyval.i_value) = ((yyvsp[-2].i_value) | (yyvsp[0].i_value)) & ~EX_PAREN;
++                              (yyval.i_value) = ((yyvsp[-2].i_value) |
++                    (yyvsp[0].i_value)) & ~EX_PAREN;
+                             }
+     break;
+ 
+   case 88: /* expression: expression '/' expression  */
+                             {
+-                              if (((yyvsp[-2].i_value) & EX_VOID) || ((yyvsp[0].i_value) & EX_VOID))
++                              if (((yyvsp[-2].i_value) & EX_VOID) ||
++                    ((yyvsp[0].i_value) & EX_VOID))
+                                 yyerror ("void expression with /");
+                               generate ("/");
+-                              (yyval.i_value) = ((yyvsp[-2].i_value) | (yyvsp[0].i_value)) & ~EX_PAREN;
++                              (yyval.i_value) = ((yyvsp[-2].i_value) |
++                    (yyvsp[0].i_value)) & ~EX_PAREN;
+                             }
+     break;
+ 
+   case 89: /* expression: expression '%' expression  */
+                             {
+-                              if (((yyvsp[-2].i_value) & EX_VOID) || ((yyvsp[0].i_value) & EX_VOID))
++                              if (((yyvsp[-2].i_value) & EX_VOID) ||
++                    ((yyvsp[0].i_value) & EX_VOID))
+                                 yyerror ("void expression with %");
+                               generate ("%");
+-                              (yyval.i_value) = ((yyvsp[-2].i_value) | (yyvsp[0].i_value)) & ~EX_PAREN;
++                              (yyval.i_value) = ((yyvsp[-2].i_value) |
++                    (yyvsp[0].i_value)) & ~EX_PAREN;
+                             }
+     break;
+ 
+   case 90: /* expression: expression '^' expression  */
+                             {
+-                              if (((yyvsp[-2].i_value) & EX_VOID) || ((yyvsp[0].i_value) & EX_VOID))
++                              if (((yyvsp[-2].i_value) & EX_VOID) ||
++                    ((yyvsp[0].i_value) & EX_VOID))
+                                 yyerror ("void expression with ^");
+                               generate ("^");
+-                              (yyval.i_value) = ((yyvsp[-2].i_value) | (yyvsp[0].i_value)) & ~EX_PAREN;
++                              (yyval.i_value) = ((yyvsp[-2].i_value) |
++                    (yyvsp[0].i_value)) & ~EX_PAREN;
+                             }
+     break;
+ 
+@@ -2129,9 +2163,9 @@
+                             {
+                               (yyval.i_value) = EX_REG;
+                               if ((yyvsp[0].i_value) < 0)
+-                                snprintf (genstr, genlen, "L%d:", -(yyvsp[0].i_value));
++                snprintf (genstr, genlen, "L%d:", -(yyvsp[0].i_value));
+                               else
+-                                snprintf (genstr, genlen, "l%d:", (yyvsp[0].i_value));
++                snprintf (genstr, genlen, "l%d:", (yyvsp[0].i_value));
+                               generate (genstr);
+                             }
+     break;
+@@ -2158,7 +2192,7 @@
+                             {
+                               if ((yyvsp[-1].i_value) & EX_VOID)
+                                 yyerror ("void expression in parenthesis");
+-                              (yyval.i_value) = (yyvsp[-1].i_value) | EX_REG | EX_PAREN;
++               (yyval.i_value) = (yyvsp[-1].i_value) | EX_REG | EX_PAREN;
+                             }
+     break;
+ 
+@@ -2190,16 +2224,20 @@
+                               if ((yyvsp[0].i_value) < 0)
+                                 {
+                                   if ((yyvsp[-1].c_value) == '+')
+-                                    snprintf (genstr, genlen, "DA%d:L%d:", -(yyvsp[0].i_value), -(yyvsp[0].i_value));
++                                    snprintf (genstr, genlen, "DA%d:L%d:",
++                    -(yyvsp[0].i_value), -(yyvsp[0].i_value));
+                                   else
+-                                    snprintf (genstr, genlen, "DM%d:L%d:", -(yyvsp[0].i_value), -(yyvsp[0].i_value));
++                                    snprintf (genstr, genlen, "DM%d:L%d:",
++                    -(yyvsp[0].i_value), -(yyvsp[0].i_value));
+                                 }
+                               else
+                                 {
+                                   if ((yyvsp[-1].c_value) == '+')
+-                                    snprintf (genstr, genlen, "i%d:l%d:", (yyvsp[0].i_value), (yyvsp[0].i_value));
++                                    snprintf (genstr, genlen, "i%d:l%d:",
++                    (yyvsp[0].i_value), (yyvsp[0].i_value));
+                                   else
+-                                    snprintf (genstr, genlen, "d%d:l%d:", (yyvsp[0].i_value), (yyvsp[0].i_value));
++                                    snprintf (genstr, genlen, "d%d:l%d:",
++                    (yyvsp[0].i_value), (yyvsp[0].i_value));
+                                 }
+                               generate (genstr);
+                             }
+@@ -2210,21 +2248,21 @@
+                               (yyval.i_value) = EX_REG;
+                               if ((yyvsp[-1].i_value) < 0)
+                                 {
+-                                  snprintf (genstr, genlen, "DL%d:x", -(yyvsp[-1].i_value));
++                 snprintf (genstr, genlen, "DL%d:x", -(yyvsp[-1].i_value));
+                                   generate (genstr);
+                                   if ((yyvsp[0].c_value) == '+')
+-                                    snprintf (genstr, genlen, "A%d:", -(yyvsp[-1].i_value));
++                  snprintf (genstr, genlen, "A%d:", -(yyvsp[-1].i_value));
+                                   else
+-                                      snprintf (genstr, genlen, "M%d:", -(yyvsp[-1].i_value));
++                   snprintf (genstr, genlen, "M%d:", -(yyvsp[-1].i_value));
+                                 }
+                               else
+                                 {
+-                                  snprintf (genstr, genlen, "l%d:", (yyvsp[-1].i_value));
++                 snprintf (genstr, genlen, "l%d:", (yyvsp[-1].i_value));
+                                   generate (genstr);
+                                   if ((yyvsp[0].c_value) == '+')
+-                                    snprintf (genstr, genlen, "i%d:", (yyvsp[-1].i_value));
++                  snprintf (genstr, genlen, "i%d:", (yyvsp[-1].i_value));
+                                   else
+-                                    snprintf (genstr, genlen, "d%d:", (yyvsp[-1].i_value));
++                  snprintf (genstr, genlen, "d%d:", (yyvsp[-1].i_value));
+                                 }
+                               generate (genstr);
+                             }
+@@ -2274,7 +2312,7 @@
+     break;
+ 
+   case 103: /* named_expression: NAME  */
+-                            { (yyval.i_value) = lookup((yyvsp[0].s_value),SIMPLE); }
++              { (yyval.i_value) = lookup((yyvsp[0].s_value),SIMPLE); }
+     break;
+ 
+   case 104: /* named_expression: NAME '[' expression ']'  */
+@@ -2283,7 +2321,7 @@
+                                 yyerror("void expression as subscript");
+                               if ((yyvsp[-1].i_value) & EX_COMP)
+                                 ct_warn("comparison in subscript");
+-                              (yyval.i_value) = lookup((yyvsp[-3].s_value),ARRAY);
++               (yyval.i_value) = lookup((yyvsp[-3].s_value),ARRAY);
+                             }
+     break;
+ 
+@@ -2334,7 +2372,8 @@
+      case of YYERROR or YYBACKUP, subsequent parser actions might lead
+      to an incorrect destructor call or verbose syntax error message
+      before the lookahead is translated.  */
+-  YY_SYMBOL_PRINT ("-> $$ =", YY_CAST (yysymbol_kind_t, yyr1[yyn]), &yyval, &yyloc);
++  YY_SYMBOL_PRINT ("-> $$ =", YY_CAST (yysymbol_kind_t, yyr1[yyn]), &yyval,
++    &yyloc);
+ 
+   YYPOPSTACK (yylen);
+   yylen = 0;
+@@ -2511,5 +2550,3 @@
+ 
+   return yyresult;
+ }
+-
+-
+--- a/src/execute.c
++++ b/src/execute.c
+@@ -458,7 +458,7 @@
+           {
+             bc_raise (ex_stack->s_next->s_num,
+                       ex_stack->s_num, &temp_num, scale);
+-            if (bc_is_zero (ex_stack->s_next->s_num) && bc_is_neg (ex_stack->s_num))
++      if (bc_is_zero (ex_stack->s_next->s_num) && bc_is_neg (ex_stack->s_num))
+               rt_error ("divide by zero");
+             pop();
+             pop();
+--- a/src/getopt.c
++++ b/src/getopt.c
+@@ -934,7 +934,7 @@
+         /* optarg is now the argument, see if it's in the
+            table of longopts.  */
+ 
+-        for (nextchar = nameend = optarg; *nameend && *nameend != '='; nameend++)
++    for (nextchar = nameend = optarg; *nameend && *nameend != '='; nameend++)
+           /* Do nothing.  */ ;
+ 
+         /* Test all long options for either exact match
+--- a/src/number.c
++++ b/src/number.c
+@@ -1,6 +1,7 @@
+ /* number.c: Implements arbitrary precision numbers. */
+ /*
+-    Copyright (C) 1991, 1992, 1993, 1994, 1997, 2000, 2012-2017 Free Software Foundation, Inc.
++    Copyright (C) 1991, 1992, 1993, 1994, 1997, 2000, 2012-2017 Free Software
++      Foundation, Inc.
+ 
+     This program is free software; you can redistribute it and/or modify
+     it under the terms of the GNU General Public License as published by
+@@ -577,7 +578,7 @@
+   else
+     {
+       /* subtraction must be done. */
+-      cmp_res = _bc_do_compare (n1, n2, FALSE, FALSE);  /* Compare magnitudes. */
++   cmp_res = _bc_do_compare (n1, n2, FALSE, FALSE);  /* Compare magnitudes. */
+       switch (cmp_res)
+         {
+         case -1:
+--- a/src/scan.c
++++ b/src/scan.c
+@@ -139,7 +139,8 @@
+ #endif /* __ia64__ */
+ #endif
+ 
+-/* The state buf must be large enough to hold one state per character in the main buffer.
++/* The state buf must be large enough to hold one state per character in the
++  main buffer.
+  */
+ #define YY_STATE_BUF_SIZE   ((YY_BUF_SIZE + 2) * sizeof(yy_state_type))
+ 
+@@ -973,7 +974,8 @@
+ /* This used to be an fputs(), but since the string might contain NUL's,
+  * we now use fwrite().
+  */
+-#define ECHO do { if (fwrite( yytext, (size_t) yyleng, 1, yyout )) {} } while (0)
++#define ECHO do { if (fwrite( yytext, (size_t) yyleng, 1, yyout )) {} } while \
++  (0)
+ #endif
+ 
+ /* Gets input and stuffs it into "buf".  number of characters read, or YY_NULL,
+@@ -997,11 +999,12 @@
+         else \
+                 { \
+                 errno=0; \
+-                while ( (result = (int) fread(buf, 1, (yy_size_t) max_size, yyin)) == 0 && ferror(yyin)) \
++                while ( (result = (int) fread(buf, 1, (yy_size_t) max_size, \
++                  yyin)) == 0 && ferror(yyin)) \
+                         { \
+                         if( errno != EINTR) \
+                                 { \
+-                                YY_FATAL_ERROR( "input in flex scanner failed" ); \
++                YY_FATAL_ERROR( "input in flex scanner failed" ); \
+                                 break; \
+                                 } \
+                         errno=0; \
+@@ -1095,7 +1098,8 @@
+         {
+ 
+ 
+-        while ( /*CONSTCOND*/1 )                /* loops until end-of-file is reached */
++        while ( /*CONSTCOND*/1 )                /* loops until end-of-file is
++          reached */
+                 {
+                 yy_cp = (yy_c_buf_p);
+ 
+@@ -1117,13 +1121,14 @@
+                                 (yy_last_accepting_state) = yy_current_state;
+                                 (yy_last_accepting_cpos) = yy_cp;
+                                 }
+-                        while ( yy_chk[yy_base[yy_current_state] + yy_c] != yy_current_state )
++                        while ( yy_chk[yy_base[yy_current_state] + yy_c] !=
++                    yy_current_state )
+                                 {
+-                                yy_current_state = (int) yy_def[yy_current_state];
++                yy_current_state = (int) yy_def[yy_current_state];
+                                 if ( yy_current_state >= 316 )
+                                         yy_c = yy_meta[yy_c];
+                                 }
+-                        yy_current_state = yy_nxt[yy_base[yy_current_state] + yy_c];
++            yy_current_state = yy_nxt[yy_base[yy_current_state] + yy_c];
+                         ++yy_cp;
+                         }
+                 while ( yy_base[yy_current_state] != 554 );
+@@ -1447,13 +1452,13 @@
+         case YY_END_OF_BUFFER:
+                 {
+                 /* Amount of text matched not including the EOB char. */
+-                int yy_amount_of_matched_text = (int) (yy_cp - (yytext_ptr)) - 1;
++        int yy_amount_of_matched_text = (int) (yy_cp - (yytext_ptr)) - 1;
+ 
+                 /* Undo the effects of YY_DO_BEFORE_ACTION. */
+                 *yy_cp = (yy_hold_char);
+                 YY_RESTORE_YY_MORE_OFFSET
+ 
+-                if ( YY_CURRENT_BUFFER_LVALUE->yy_buffer_status == YY_BUFFER_NEW )
++        if ( YY_CURRENT_BUFFER_LVALUE->yy_buffer_status == YY_BUFFER_NEW )
+                         {
+                         /* We're scanning a new file or input source.  It's
+                          * possible that this happened because the user
+@@ -1466,7 +1471,7 @@
+                          */
+                         (yy_n_chars) = YY_CURRENT_BUFFER_LVALUE->yy_n_chars;
+                         YY_CURRENT_BUFFER_LVALUE->yy_input_file = yyin;
+-                        YY_CURRENT_BUFFER_LVALUE->yy_buffer_status = YY_BUFFER_NORMAL;
++            YY_CURRENT_BUFFER_LVALUE->yy_buffer_status = YY_BUFFER_NORMAL;
+                         }
+ 
+                 /* Note that here we test for yy_c_buf_p "<=" to the position
+@@ -1476,7 +1481,8 @@
+                  * end-of-buffer state).  Contrast this with the test
+                  * in input().
+                  */
+-                if ( (yy_c_buf_p) <= &YY_CURRENT_BUFFER_LVALUE->yy_ch_buf[(yy_n_chars)] )
++                if ( (yy_c_buf_p) <=
++                  &YY_CURRENT_BUFFER_LVALUE->yy_ch_buf[(yy_n_chars)] )
+                         { /* This was really a NUL. */
+                         yy_state_type yy_next_state;
+ 
+@@ -1529,7 +1535,7 @@
+                                          * YY_NULL, it'll still work - another
+                                          * YY_NULL will get returned.
+                                          */
+-                                        (yy_c_buf_p) = (yytext_ptr) + YY_MORE_ADJ;
++                    (yy_c_buf_p) = (yytext_ptr) + YY_MORE_ADJ;
+ 
+                                         yy_act = YY_STATE_EOF(YY_START);
+                                         goto do_action;
+@@ -1545,7 +1551,7 @@
+ 
+                         case EOB_ACT_CONTINUE_SCAN:
+                                 (yy_c_buf_p) =
+-                                        (yytext_ptr) + yy_amount_of_matched_text;
++                    (yytext_ptr) + yy_amount_of_matched_text;
+ 
+                                 yy_current_state = yy_get_previous_state(  );
+ 
+@@ -1555,7 +1561,7 @@
+ 
+                         case EOB_ACT_LAST_MATCH:
+                                 (yy_c_buf_p) =
+-                                &YY_CURRENT_BUFFER_LVALUE->yy_ch_buf[(yy_n_chars)];
++                &YY_CURRENT_BUFFER_LVALUE->yy_ch_buf[(yy_n_chars)];
+ 
+                                 yy_current_state = yy_get_previous_state(  );
+ 
+@@ -1588,7 +1594,7 @@
+         int number_to_move, i;
+         int ret_val;
+ 
+-        if ( (yy_c_buf_p) > &YY_CURRENT_BUFFER_LVALUE->yy_ch_buf[(yy_n_chars) + 1] )
++    if ( (yy_c_buf_p) > &YY_CURRENT_BUFFER_LVALUE->yy_ch_buf[(yy_n_chars) + 1] )
+                 YY_FATAL_ERROR(
+                 "fatal flex scanner internal error--end of buffer missed" );
+ 
+@@ -1619,7 +1625,7 @@
+         for ( i = 0; i < number_to_move; ++i )
+                 *(dest++) = *(source++);
+ 
+-        if ( YY_CURRENT_BUFFER_LVALUE->yy_buffer_status == YY_BUFFER_EOF_PENDING )
++    if ( YY_CURRENT_BUFFER_LVALUE->yy_buffer_status == YY_BUFFER_EOF_PENDING )
+                 /* don't do the read, it's not guaranteed to return an EOF,
+                  * just force an EOF
+                  */
+@@ -1628,7 +1634,7 @@
+         else
+                 {
+                         int num_to_read =
+-                        YY_CURRENT_BUFFER_LVALUE->yy_buf_size - number_to_move - 1;
++            YY_CURRENT_BUFFER_LVALUE->yy_buf_size - number_to_move - 1;
+ 
+                 while ( num_to_read <= 0 )
+                         { /* Not enough room in the buffer - grow it. */
+@@ -1651,7 +1657,7 @@
+                                 b->yy_ch_buf = (char *)
+                                         /* Include room in for 2 EOB chars. */
+                                         yyrealloc( (void *) b->yy_ch_buf,
+-                                                         (yy_size_t) (b->yy_buf_size + 2)  );
++                        (yy_size_t) (b->yy_buf_size + 2)  );
+                                 }
+                         else
+                                 /* Can't grow it, we don't own it. */
+@@ -1672,7 +1678,7 @@
+                         num_to_read = YY_READ_BUF_SIZE;
+ 
+                 /* Read in more data. */
+-                YY_INPUT( (&YY_CURRENT_BUFFER_LVALUE->yy_ch_buf[number_to_move]),
++        YY_INPUT( (&YY_CURRENT_BUFFER_LVALUE->yy_ch_buf[number_to_move]),
+                         (yy_n_chars), num_to_read );
+ 
+                 YY_CURRENT_BUFFER_LVALUE->yy_n_chars = (yy_n_chars);
+@@ -1697,20 +1703,23 @@
+         else
+                 ret_val = EOB_ACT_CONTINUE_SCAN;
+ 
+-        if (((yy_n_chars) + number_to_move) > YY_CURRENT_BUFFER_LVALUE->yy_buf_size) {
++        if (((yy_n_chars) + number_to_move) >
++          YY_CURRENT_BUFFER_LVALUE->yy_buf_size) {
+                 /* Extend the array by 50%, plus the number we really need. */
+-                int new_size = (yy_n_chars) + number_to_move + ((yy_n_chars) >> 1);
++        int new_size = (yy_n_chars) + number_to_move + ((yy_n_chars) >> 1);
+                 YY_CURRENT_BUFFER_LVALUE->yy_ch_buf = (char *) yyrealloc(
+-                        (void *) YY_CURRENT_BUFFER_LVALUE->yy_ch_buf, (yy_size_t) new_size  );
++                        (void *) YY_CURRENT_BUFFER_LVALUE->yy_ch_buf,
++                    (yy_size_t) new_size  );
+                 if ( ! YY_CURRENT_BUFFER_LVALUE->yy_ch_buf )
+-                        YY_FATAL_ERROR( "out of dynamic memory in yy_get_next_buffer()" );
++            YY_FATAL_ERROR( "out of dynamic memory in yy_get_next_buffer()" );
+                 /* "- 2" to take care of EOB's */
+                 YY_CURRENT_BUFFER_LVALUE->yy_buf_size = (int) (new_size - 2);
+         }
+ 
+         (yy_n_chars) += number_to_move;
+-        YY_CURRENT_BUFFER_LVALUE->yy_ch_buf[(yy_n_chars)] = YY_END_OF_BUFFER_CHAR;
+-        YY_CURRENT_BUFFER_LVALUE->yy_ch_buf[(yy_n_chars) + 1] = YY_END_OF_BUFFER_CHAR;
++    YY_CURRENT_BUFFER_LVALUE->yy_ch_buf[(yy_n_chars)] = YY_END_OF_BUFFER_CHAR;
++        YY_CURRENT_BUFFER_LVALUE->yy_ch_buf[(yy_n_chars) + 1] =
++          YY_END_OF_BUFFER_CHAR;
+ 
+         (yytext_ptr) = &YY_CURRENT_BUFFER_LVALUE->yy_ch_buf[0];
+ 
+@@ -1726,7 +1735,7 @@
+ 
+         yy_current_state = (yy_start);
+ 
+-        for ( yy_cp = (yytext_ptr) + YY_MORE_ADJ; yy_cp < (yy_c_buf_p); ++yy_cp )
++    for ( yy_cp = (yytext_ptr) + YY_MORE_ADJ; yy_cp < (yy_c_buf_p); ++yy_cp )
+                 {
+                 YY_CHAR yy_c = (*yy_cp ? yy_ec[YY_SC_TO_UI(*yy_cp)] : 1);
+                 if ( yy_accept[yy_current_state] )
+@@ -1734,7 +1743,7 @@
+                         (yy_last_accepting_state) = yy_current_state;
+                         (yy_last_accepting_cpos) = yy_cp;
+                         }
+-                while ( yy_chk[yy_base[yy_current_state] + yy_c] != yy_current_state )
++        while ( yy_chk[yy_base[yy_current_state] + yy_c] != yy_current_state )
+                         {
+                         yy_current_state = (int) yy_def[yy_current_state];
+                         if ( yy_current_state >= 316 )
+@@ -1790,9 +1799,9 @@
+                 /* +2 for EOB chars. */
+                 int number_to_move = (yy_n_chars) + 2;
+                 char *dest = &YY_CURRENT_BUFFER_LVALUE->yy_ch_buf[
+-                                        YY_CURRENT_BUFFER_LVALUE->yy_buf_size + 2];
++                    YY_CURRENT_BUFFER_LVALUE->yy_buf_size + 2];
+                 char *source =
+-                                &YY_CURRENT_BUFFER_LVALUE->yy_ch_buf[number_to_move];
++                &YY_CURRENT_BUFFER_LVALUE->yy_ch_buf[number_to_move];
+ 
+                 while ( source > YY_CURRENT_BUFFER_LVALUE->yy_ch_buf )
+                         *--dest = *--source;
+@@ -1800,7 +1809,7 @@
+                 yy_cp += (int) (dest - source);
+                 yy_bp += (int) (dest - source);
+                 YY_CURRENT_BUFFER_LVALUE->yy_n_chars =
+-                        (yy_n_chars) = (int) YY_CURRENT_BUFFER_LVALUE->yy_buf_size;
++            (yy_n_chars) = (int) YY_CURRENT_BUFFER_LVALUE->yy_buf_size;
+ 
+                 if ( yy_cp < YY_CURRENT_BUFFER_LVALUE->yy_ch_buf + 2 )
+                         YY_FATAL_ERROR( "flex scanner push-back overflow" );
+@@ -1833,7 +1842,7 @@
+                  * If this occurs *before* the EOB characters, then it's a
+                  * valid NUL; if not, then we've hit the end of the buffer.
+                  */
+-                if ( (yy_c_buf_p) < &YY_CURRENT_BUFFER_LVALUE->yy_ch_buf[(yy_n_chars)] )
++        if ( (yy_c_buf_p) < &YY_CURRENT_BUFFER_LVALUE->yy_ch_buf[(yy_n_chars)] )
+                         /* This was really a NUL. */
+                         *(yy_c_buf_p) = '\0';
+ 
+@@ -1952,7 +1961,8 @@
+ 
+ /** Allocate and initialize an input buffer state.
+  * @param file A readable stream.
+- * @param size The character buffer size in bytes. When in doubt, use @c YY_BUF_SIZE.
++ * @param size The character buffer size in bytes. When in doubt, use @c
++   YY_BUF_SIZE.
+  *
+  * @return the allocated buffer state.
+  */
+@@ -2115,18 +2125,20 @@
+ 
+         if (!(yy_buffer_stack)) {
+ 
+-                /* First allocation is just for 2 elements, since we don't know if this
+-                 * scanner will even need a stack. We use 2 instead of 1 to avoid an
++        /* First allocation is just for 2 elements, since we don't know if this
++        * scanner will even need a stack. We use 2 instead of 1 to avoid an
+                  * immediate realloc on the next call.
+          */
+       num_to_alloc = 1; /* After all that talk, this was set to 1 anyways... */
+                 (yy_buffer_stack) = (struct yy_buffer_state**)yyalloc
+-                                                                (num_to_alloc * sizeof(struct yy_buffer_state*)
++                        (num_to_alloc * sizeof(struct yy_buffer_state*)
+                                                                 );
+                 if ( ! (yy_buffer_stack) )
+-                        YY_FATAL_ERROR( "out of dynamic memory in yyensure_buffer_stack()" );
++                        YY_FATAL_ERROR(
++                    "out of dynamic memory in yyensure_buffer_stack()" );
+ 
+-                memset((yy_buffer_stack), 0, num_to_alloc * sizeof(struct yy_buffer_state*));
++                memset((yy_buffer_stack), 0, num_to_alloc * sizeof(struct
++                  yy_buffer_state*));
+ 
+                 (yy_buffer_stack_max) = num_to_alloc;
+                 (yy_buffer_stack_top) = 0;
+@@ -2140,19 +2152,22 @@
+ 
+                 num_to_alloc = (yy_buffer_stack_max) + grow_size;
+                 (yy_buffer_stack) = (struct yy_buffer_state**)yyrealloc
+-                                                                ((yy_buffer_stack),
+-                                                                num_to_alloc * sizeof(struct yy_buffer_state*)
++                        ((yy_buffer_stack),
++                        num_to_alloc * sizeof(struct yy_buffer_state*)
+                                                                 );
+                 if ( ! (yy_buffer_stack) )
+-                        YY_FATAL_ERROR( "out of dynamic memory in yyensure_buffer_stack()" );
++                        YY_FATAL_ERROR(
++                    "out of dynamic memory in yyensure_buffer_stack()" );
+ 
+                 /* zero only the new slots.*/
+-                memset((yy_buffer_stack) + (yy_buffer_stack_max), 0, grow_size * sizeof(struct yy_buffer_state*));
++                memset((yy_buffer_stack) + (yy_buffer_stack_max), 0,
++                  grow_size * sizeof(struct yy_buffer_state*));
+                 (yy_buffer_stack_max) = num_to_alloc;
+         }
+ }
+ 
+-/** Setup the input buffer state to scan directly from a user-specified character buffer.
++/** Setup the input buffer state to scan directly from a user-specified
++  character buffer.
+  * @param base the character buffer
+  * @param size the size in bytes of the character buffer
+  *
+@@ -2172,7 +2187,7 @@
+         if ( ! b )
+                 YY_FATAL_ERROR( "out of dynamic memory in yy_scan_buffer()" );
+ 
+-        b->yy_buf_size = (int) (size - 2);      /* "- 2" to take care of EOB's */
++    b->yy_buf_size = (int) (size - 2);      /* "- 2" to take care of EOB's */
+         b->yy_buf_pos = b->yy_ch_buf = base;
+         b->yy_is_our_buffer = 0;
+         b->yy_input_file = NULL;
+@@ -2201,7 +2216,8 @@
+         return yy_scan_bytes( yystr, (int) strlen(yystr) );
+ }
+ 
+-/** Setup the input buffer state to scan the given bytes. The next call to yylex() will
++/** Setup the input buffer state to scan the given bytes. The next call to
++  yylex() will
+  * scan from a @e copy of @a bytes.
+  * @param yybytes the byte buffer to scan
+  * @param _yybytes_len the number of bytes in the buffer pointed to by @a bytes.
+@@ -2388,7 +2404,8 @@
+         yyfree((yy_buffer_stack) );
+         (yy_buffer_stack) = NULL;
+ 
+-    /* Reset the globals. This is important in a non-reentrant scanner so the next time
++    /* Reset the globals. This is important in a non-reentrant scanner so the
++      next time
+      * yylex() is called, initialization will occur. */
+     yy_init_globals( );
+ 
+@@ -2440,7 +2457,7 @@
+ 
+ void yyfree (void * ptr )
+ {
+-                        free( (char *) ptr );   /* see yyrealloc() for (char *) cast */
++            free( (char *) ptr );   /* see yyrealloc() for (char *) cast */
+ }
+ 
+ #define YYTABLES_NAME "yytables"
+@@ -2458,4 +2475,3 @@
+   return (0);                           /* We have more input. */
+   yyunput(0,NULL);      /* Make sure the compiler think yyunput is used. */
+ }
+-
+--- a/src/warranty.c
++++ b/src/warranty.c
+@@ -1,7 +1,7 @@
+ /* warranty.c: warranty routines for bc. */
+ 
+ /*  This file is part of GNU bc.
+-    Copyright (C) 1991-1994, 1997, 2000, 2003, 2004 Free Software Foundation, Inc.
++  Copyright (C) 1991-1994, 1997, 2000, 2003, 2004 Free Software Foundation, Inc.
+ 
+     This program is free software; you can redistribute it and/or modify
+     it under the terms of the GNU General Public License as published by

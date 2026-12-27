@@ -1,0 +1,162 @@
+Mark the files as modified (GPL version 3, section 5a).
+
+--- a/h/bc.h
++++ b/h/bc.h
+@@ -1,3 +1,5 @@
++/* bc/bc.h of GNU bc 1.08.2, modified 2026-12-28 for MVS 3.8j
++   (EBCDIC, 8 character names, GCC and PDPCLIB) by the bc-mvs port. */
+ /* A Bison parser, made by GNU Bison 3.8.2.  */
+ 
+ /* Bison interface for Yacc-like parsers in C
+--- a/h/bcdefs.h
++++ b/h/bcdefs.h
+@@ -1,3 +1,5 @@
++/* bc/bcdefs.h of GNU bc 1.08.2, modified 2026-12-28 for MVS 3.8j
++   (EBCDIC, 8 character names, GCC and PDPCLIB) by the bc-mvs port. */
+ /*  This file is part of GNU bc.
+ 
+     Copyright (C) 1991-1994, 1997, 2006, 2008, 2012-2017, 2024, 2025
+--- a/h/const.h
++++ b/h/const.h
+@@ -1,3 +1,5 @@
++/* bc/const.h of GNU bc 1.08.2, modified 2026-12-28 for MVS 3.8j
++   (EBCDIC, 8 character names, GCC and PDPCLIB) by the bc-mvs port. */
+ /*  This file is part of GNU bc.
+ 
+     Copyright (C) 1991-1994, 1997, 2006, 2008, 2012-2017, 2024, 2025
+--- a/h/getopt.h
++++ b/h/getopt.h
+@@ -1,3 +1,5 @@
++/* h/getopt.h of GNU bc 1.08.2, modified 2026-12-28 for MVS 3.8j
++   (EBCDIC, 8 character names, GCC and PDPCLIB) by the bc-mvs port. */
+ /* Declarations for getopt.
+ 
+    Copyright (C) 1989, 1990, 1991, 1992, 1993, 1994, 1996, 1997, 1998,
+--- a/h/global.h
++++ b/h/global.h
+@@ -1,3 +1,5 @@
++/* bc/global.h of GNU bc 1.08.2, modified 2026-12-28 for MVS 3.8j
++   (EBCDIC, 8 character names, GCC and PDPCLIB) by the bc-mvs port. */
+ /*  This file is part of GNU bc.
+ 
+     Copyright (C) 1991-1994, 1997, 2006, 2008, 2012-2017, 2024, 2025
+--- a/h/libmath.h
++++ b/h/libmath.h
+@@ -1,3 +1,5 @@
++/* bc/libmath.h of GNU bc 1.08.2, modified 2026-12-28 for MVS 3.8j
++   (EBCDIC, 8 character names, GCC and PDPCLIB) by the bc-mvs port. */
+ "@iK20:s2:p@r",
+ "@iF1,5.6,7,8,9,10,11,12,13,14,15[l0:KA:#Z1:l0:s7:pKA:s0:pl5:C1,0:",
+ "s14:pl7:s0:pl14:RN1:l5:0<Z2:1s12:pl5:ns5:pN2:l2:s15:pK6:l15:+",
+--- a/h/number.h
++++ b/h/number.h
+@@ -1,3 +1,5 @@
++/* h/number.h of GNU bc 1.08.2, modified 2026-12-28 for MVS 3.8j
++   (EBCDIC, 8 character names, GCC and PDPCLIB) by the bc-mvs port. */
+ /* number.h: Arbitrary precision numbers header file. */
+ /*
+     Copyright (C) 1991, 1992, 1993, 1994, 1997, 2000, 2012-2017 Free Software
+--- a/h/proto.h
++++ b/h/proto.h
+@@ -1,3 +1,5 @@
++/* bc/proto.h of GNU bc 1.08.2, modified 2026-12-28 for MVS 3.8j
++   (EBCDIC, 8 character names, GCC and PDPCLIB) by the bc-mvs port. */
+ /*  This file is part of GNU bc.
+ 
+     Copyright (C) 1991-1994, 1997, 2006, 2008, 2012-2017, 2024, 2025
+--- a/src/bc.c
++++ b/src/bc.c
+@@ -1,3 +1,5 @@
++/* bc/bc.c of GNU bc 1.08.2, modified 2026-12-28 for MVS 3.8j
++   (EBCDIC, 8 character names, GCC and PDPCLIB) by the bc-mvs port. */
+ /* A Bison parser, made by GNU Bison 3.8.2.  */
+ 
+ /* Bison implementation for Yacc-like parsers in C
+--- a/src/execute.c
++++ b/src/execute.c
+@@ -1,3 +1,5 @@
++/* bc/execute.c of GNU bc 1.08.2, modified 2026-12-28 for MVS 3.8j
++   (EBCDIC, 8 character names, GCC and PDPCLIB) by the bc-mvs port. */
+ /*  This file is part of GNU bc.
+ 
+     Copyright (C) 1991-1994, 1997, 2006, 2008, 2012-2017, 2024, 2025
+--- a/src/getopt.c
++++ b/src/getopt.c
+@@ -1,3 +1,5 @@
++/* lib/getopt.c of GNU bc 1.08.2, modified 2026-12-28 for MVS 3.8j
++   (EBCDIC, 8 character names, GCC and PDPCLIB) by the bc-mvs port. */
+ /* Getopt for GNU.
+    NOTE: getopt is now part of the C library, so if you don't know what
+    "Keep this file name-space clean" means, talk to drepper@gnu.org
+--- a/src/getopt1.c
++++ b/src/getopt1.c
+@@ -1,3 +1,5 @@
++/* lib/getopt1.c of GNU bc 1.08.2, modified 2026-12-28 for MVS 3.8j
++   (EBCDIC, 8 character names, GCC and PDPCLIB) by the bc-mvs port. */
+ /* getopt_long and getopt_long_only entry points for GNU getopt.
+ 
+    Copyright (C) 1987, 1988, 1989, 1990, 1991, 1992, 1993, 1994, 1996,
+--- a/src/global.c
++++ b/src/global.c
+@@ -1,3 +1,5 @@
++/* bc/global.c of GNU bc 1.08.2, modified 2026-12-28 for MVS 3.8j
++   (EBCDIC, 8 character names, GCC and PDPCLIB) by the bc-mvs port. */
+ /*  This file is part of GNU bc.
+ 
+     Copyright (C) 1991-1994, 1997, 2006, 2008, 2012-2017, 2024, 2025
+--- a/src/load.c
++++ b/src/load.c
+@@ -1,3 +1,5 @@
++/* bc/load.c of GNU bc 1.08.2, modified 2026-12-28 for MVS 3.8j
++   (EBCDIC, 8 character names, GCC and PDPCLIB) by the bc-mvs port. */
+ /*  This file is part of GNU bc.
+ 
+     Copyright (C) 1991-1994, 1997, 2006, 2008, 2012-2017, 2024, 2025
+--- a/src/main.c
++++ b/src/main.c
+@@ -1,3 +1,5 @@
++/* bc/main.c of GNU bc 1.08.2, modified 2026-12-28 for MVS 3.8j
++   (EBCDIC, 8 character names, GCC and PDPCLIB) by the bc-mvs port. */
+ /*  This file is part of GNU bc.
+ 
+     Copyright (C) 1991-1994, 1997, 2006, 2008, 2012-2017, 2024, 2025
+--- a/src/number.c
++++ b/src/number.c
+@@ -1,3 +1,5 @@
++/* lib/number.c of GNU bc 1.08.2, modified 2026-12-28 for MVS 3.8j
++   (EBCDIC, 8 character names, GCC and PDPCLIB) by the bc-mvs port. */
+ /* number.c: Implements arbitrary precision numbers. */
+ /*
+     Copyright (C) 1991, 1992, 1993, 1994, 1997, 2000, 2012-2017 Free Software
+--- a/src/scan.c
++++ b/src/scan.c
+@@ -1,3 +1,5 @@
++/* bc/scan.c of GNU bc 1.08.2, modified 2026-12-28 for MVS 3.8j
++   (EBCDIC, 8 character names, GCC and PDPCLIB) by the bc-mvs port. */
+ #include "config.h"
+ 
+ 
+--- a/src/storage.c
++++ b/src/storage.c
+@@ -1,3 +1,5 @@
++/* bc/storage.c of GNU bc 1.08.2, modified 2026-12-28 for MVS 3.8j
++   (EBCDIC, 8 character names, GCC and PDPCLIB) by the bc-mvs port. */
+ /*  This file is part of GNU bc.
+ 
+     Copyright (C) 1991-1994, 1997, 2006, 2008, 2012-2017, 2024, 2025
+--- a/src/util.c
++++ b/src/util.c
+@@ -1,3 +1,5 @@
++/* bc/util.c of GNU bc 1.08.2, modified 2026-12-28 for MVS 3.8j
++   (EBCDIC, 8 character names, GCC and PDPCLIB) by the bc-mvs port. */
+ /*  This file is part of GNU bc.
+ 
+     Copyright (C) 1991-1994, 1997, 2006, 2008, 2012-2017, 2024, 2025
+--- a/src/warranty.c
++++ b/src/warranty.c
+@@ -1,3 +1,5 @@
++/* bc/warranty.c of GNU bc 1.08.2, modified 2026-12-28 for MVS 3.8j
++   (EBCDIC, 8 character names, GCC and PDPCLIB) by the bc-mvs port. */
+ /* warranty.c: warranty routines for bc. */
+ 
+ /*  This file is part of GNU bc.

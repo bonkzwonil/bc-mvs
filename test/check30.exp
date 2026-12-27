@@ -1,0 +1,65 @@
+
+Checking e(x)
+scale = 30
+
+Total tests:    200
+
+Total failures: 0
+
+Percent failed: 0
+
+Checking l(x)
+scale = 30
+
+Total tests:    400
+
+Total failures: 0
+
+Percent failed: 0
+
+Checking s(x)
+scale = 30
+
+Failed:
+  index = 2.19
+  val1 = .814340892425795914434327645905
+  val2 = .8143408924257959144343276459049990
+
+
+Failed:
+  index = 4.31
+  val1 = -.920128053755623783965712426991
+  val2 = -.9201280537556237839657124269909938
+
+
+Total tests:    624
+
+Total failures: 2
+
+Percent failed: .32
+
+Checking a(x)
+scale = 30
+
+Total tests:    200
+
+Total failures: 0
+
+Percent failed: 0
+
+Checking j(n,x)
+n=0, scale = 30
+
+Total tests:    300
+
+Total failures: 0
+
+Percent failed: 0
+
+n=1, scale = 30
+
+Total tests:    300
+
+Total failures: 0
+
+Percent failed: 0
