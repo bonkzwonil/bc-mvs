@@ -11,7 +11,8 @@ BC.SRC.C      complete source of BC.LOAD(BC)
 BC.SRC.H      headers
 BC.SRC.CNTL   jobs: BCPI (example), BCTEST, BCCOMP (compile and link),
               BCSUITE, BCSLOW, BCCHECK1, BCCHECK2 (test suite),
-              BCTAPE (write this tape), BCREST (read it), BCALLOC
+              BCXMI (pack everything into XMIT format),
+              INSTALL (unpack), BCALLOC
 BC.LOAD       BC
 BC.TEST.B     test suite, input
 BC.TEST.EXP   test suite, expected output

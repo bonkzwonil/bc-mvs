@@ -1,4 +1,4 @@
-# make           src/ and h/: the GNU release with the patches, as on the tape
+# make           src/ and h/: the GNU release with the patches, as in bc.xmi
 # make bc-host   the same sources compiled on this machine, to try things out
 # make clean
 

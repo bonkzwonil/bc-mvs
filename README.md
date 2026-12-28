@@ -33,57 +33,38 @@ them off. Output:
 
 The job is member `BCPI` of `BC.SRC.CNTL`.
 
-## Install the binary from tape
+## Install the binary
 
-You need the file [`tape/bc.het`](tape/bc.het), a standard label tape with VOLSER `BC0001`, and a free 3420 drive (0480 on TK5).
-No compiler and no C library are needed to run bc.
+You need [`bc.xmi`](bc.xmi), a library in XMIT (TRANSMIT) format. No compiler and no C library are needed to run bc.
 
-1. Submit this job, in one of two ways:
-   - **From TSO:** put it into a data set of your own and `SUBMIT` it. TSO adds your user to the job.
-   - **Through the card reader:** add `USER=` and `PASSWORD=` to the job card, then for example
-     `nc -N localhost 3505 < bcrest.jcl`.
+1. Upload `bc.xmi` in **binary** to a data set with `RECFM=FB,LRECL=80` (1.5 MB), for example
+   `HERC01.BC.XMIT`. With `IND$FILE` in a 3270 emulator:
 
-```jcl
-//BCREST   JOB (1),'GNU BC',CLASS=A,MSGCLASS=A,MSGLEVEL=(1,1),
-//             REGION=2048K,TIME=(5,0)
-//R        PROC Q=BC,N=,D=,T=
-//C        EXEC PGM=IEBCOPY,COND=(0,NE)
-//SYSPRINT DD SYSOUT=*
-//SYSUT3   DD UNIT=SYSDA,SPACE=(TRK,(10,10))
-//SYSUT4   DD UNIT=SYSDA,SPACE=(TRK,(10,10))
-//SYSUT1   DD DSN=BC.&D,DISP=OLD,UNIT=TAPE,LABEL=(&N,SL),
-//            VOL=(,RETAIN,,,SER=BC0001)
-//SYSUT2   DD DSN=&Q..&D,DISP=(NEW,CATLG),UNIT=SYSDA,
-//            SPACE=(TRK,(&T,15,10))
-//SYSIN    DD DUMMY
-//         PEND
-//SRCC     EXEC R,N=1,D='SRC.C',T=45
-//SRCH     EXEC R,N=2,D='SRC.H',T=15
-//CNTL     EXEC R,N=3,D='SRC.CNTL',T=5
-//LOAD     EXEC R,N=4,D='LOAD',T=30
-//TESTB    EXEC R,N=5,D='TEST.B',T=5
-//TESTE    EXEC R,N=6,D='TEST.EXP',T=5
-//DOC      EXEC R,N=7,D='DOC',T=5
-```
+       IND$FILE PUT BC.XMIT RECFM(F) LRECL(80) BLKSIZE(3120) SPACE(60,30) TRACKS
 
-2. MVS asks for the tape: `IEF233A M 480,BC0001,,BCREST,C`. Mount it on the Hercules console:
+   Emulators usually enter this command themselves: choose *send*, *TSO*, *binary*, fixed records of 80.
+2. In TSO, at `READY`:
 
-       devinit 0480 /path/to/bc.het
+       RECEIVE INDS(BC.XMIT) DSN('BC.XMI') NOPROMPT
+       SUBMIT 'BC.XMI(INSTALL)'
 
-3. All seven steps must end with RC 0. Then `SUBMIT 'BC.SRC.CNTL(BCPI)'`.
+   `RECEIVE` shows the member list; press Enter at `***` until `READY` appears. All seven steps of the job must end with RC 0.
+3. Try it: `SUBMIT 'BC.SRC.CNTL(BCPI)'`
 
-The job creates these data sets. For another prefix than `BC`, change `Q=BC` on the `PROC` statement
+After that `BC.XMIT` and `BC.XMI` can be deleted.
+
+The job creates these data sets. For another prefix than `BC`, change `Q=BC` on the `PROC` statement of `INSTALL`
 (the other jobs name `BC.*` and have to be changed too).
 
-| Tape file | Data set | Contents |
+| Member of `BC.XMI` | Data set | Contents |
 |---|---|---|
-| 1 | `BC.SRC.C`    | C source |
-| 2 | `BC.SRC.H`    | headers |
-| 3 | `BC.SRC.CNTL` | jobs: `BCPI`, `BCTEST`, `BCCOMP`, the test suite, `BCTAPE`, `BCREST`, `BCALLOC` |
-| 4 | `BC.LOAD`     | load module `BC` |
-| 5 | `BC.TEST.B`   | test suite, input |
-| 6 | `BC.TEST.EXP` | test suite, expected output |
-| 7 | `BC.DOC`      | `README`, `COPYING` |
+| `SRCC` | `BC.SRC.C`    | C source |
+| `SRCH` | `BC.SRC.H`    | headers |
+| `CNTL` | `BC.SRC.CNTL` | jobs: `BCPI`, `BCTEST`, `BCCOMP`, the test suite, `BCXMI`, `INSTALL`, `BCALLOC` |
+| `LOAD` | `BC.LOAD`     | load module `BC` |
+| `TESTB` | `BC.TEST.B`   | test suite, input |
+| `TESTE` | `BC.TEST.EXP` | test suite, expected output |
+| `DOC` | `BC.DOC`      | `README`, `COPYING` |
 
 If a step ends with S913, the job's user may not write `BC.*` (RAKF). A job without a user may not either.
 
@@ -105,14 +86,14 @@ If a step ends with S913, the job's user may not write `BC.*` (RAKF). A job with
 
 ## Build on MVS
 
-GCC and PDPCLIB are part of TK5. After the tape is loaded, `SUBMIT 'BC.SRC.CNTL(BCCOMP)'` compiles `BC.SRC.C` and links
+GCC and PDPCLIB are part of TK5. After the installation, `SUBMIT 'BC.SRC.CNTL(BCCOMP)'` compiles `BC.SRC.C` and links
 `BC.LOAD(BC)`, about one CPU minute. The steps:
 
 1. For each of the 13 members, `GCC` with `PARM='-S -O2 -o dd:out -'` makes assembler source. `INCLUDE` is `BC.SRC.H`, `SYSINCL` is `PDPCLIB.INCLUDE`.
 2. `IFOX00` assembles that, with `PDPCLIB.MACLIB` in `SYSLIB`.
 3. At the end `IEWL` links all objects with `PDPCLIB.NCALIB`.
 
-`BCTAPE` writes all libraries to a tape with VOLSER `BC0001` (`hetinit bc.het BC0001 BC` makes an empty one).
+`BCXMI` packs all libraries into `BC.DIST`, which is `bc.xmi`. Delete `BC.XMI` and `BC.DIST` before you submit it.
 
 The test suite runs the test programs of GNU bc and some for this port, and compares the output with `IEBCOMPR`
 (RC 0: equal, RC 8: different). The files are also in `test/`. The expected output comes from the same sources compiled on Linux.
@@ -128,7 +109,7 @@ The test suite runs the test programs of GNU bc and some for this port, and comp
 
 ## What was changed
 
-The sources on the tape are the untouched GNU release in `upstream/`, the patches in `patches/` and the new files in `mvs/`.
+The sources in `bc.xmi` are the untouched GNU release in `upstream/`, the patches in `patches/` and the new files in `mvs/`.
 `make` puts them together, see [below](#make-the-sources-yourself).
 
 | Patch | Contents |
@@ -151,7 +132,7 @@ The headers have a library of their own, because `bc.c` and `bc.h` would be the 
 
 On Linux, with make, patch and the usual tools:
 
-    make            # src/ and h/, the same as BC.SRC.C and BC.SRC.H on the tape
+    make            # src/ and h/, the same as BC.SRC.C and BC.SRC.H in bc.xmi
     make bc-host    # optional: compile them here, with gcc
 
 The program `bc-host` is how the expected results of the test suite were made.
@@ -160,7 +141,7 @@ To build on MVS from these files, load `src/*.c` into `BC.SRC.C` and `h/*.h` int
 file name without the suffix), and submit `BCCOMP`.
 
 If you send the sources through a card reader, check that `|` arrives as X'4F'. The default code page of Hercules makes it X'6A',
-which the compiler rejects. The tape does not have this problem.
+which the compiler rejects. `bc.xmi` does not have this problem.
 
 ## License
 
@@ -173,4 +154,4 @@ GNU bc is Copyright (C) 1991–2025 Free Software Foundation, Inc., and was writ
 MVS port by: Mathias Menzel-Nielsen
 
 The load module contains parts of PDPCLIB, which its authors have placed in the public domain. The source that belongs to
-the binary is on the same tape. If you pass the tape on, pass it on complete.
+the binary is in the same `bc.xmi`. If you pass it on, pass it on complete.
