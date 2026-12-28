@@ -31,7 +31,7 @@ them off. Output:
 8164062862089986280348253421170679
 ```
 
-The job is member `BCPI` of `BC.SRC.CNTL`.
+The job is [`jcl/BCPI.jcl`](jcl/BCPI.jcl), and member `BCPI` of `BC.SRC.CNTL`.
 
 ## Install the binary
 
@@ -50,6 +50,8 @@ You need [`bc.xmi`](bc.xmi), a library in XMIT (TRANSMIT) format. No compiler an
 
    `RECEIVE` shows the member list; press Enter at `***` until `READY` appears. All seven steps of the job must end with RC 0.
 3. Try it: `SUBMIT 'BC.SRC.CNTL(BCPI)'`
+
+Or without `RECEIVE`, as one batch job instead of step 2: [`jcl/RECVXMI.jcl`](jcl/RECVXMI.jcl). It uses the program `RECV370`, which TK5 has too.
 
 After that `BC.XMIT` and `BC.XMI` can be deleted.
 
