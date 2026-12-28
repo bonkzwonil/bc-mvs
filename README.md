@@ -31,9 +31,11 @@ them off. Output:
 8164062862089986280348253421170679
 ```
 
-The job is [`jcl/BCPI.jcl`](jcl/BCPI.jcl), and member `BCPI` of `BC.SRC.CNTL`.
+The job is member `BCPI` of `BC.SRC.CNTL`.
 
 ## Install the binary
+
+### Option A: bc.xmi
 
 You need [`bc.xmi`](bc.xmi), a library in XMIT (TRANSMIT) format. No compiler and no C library are needed to run bc.
 
@@ -55,18 +57,33 @@ Or without `RECEIVE`, as one batch job instead of step 2: [`jcl/RECVXMI.jcl`](jc
 
 After that `BC.XMIT` and `BC.XMI` can be deleted.
 
-The job creates these data sets. For another prefix than `BC`, change `Q=BC` on the `PROC` statement of `INSTALL`
+### Option B: tape, for Hercules
+
+[`bc.het`](bc.het) is an emulated standard label tape, VOLSER `BC0001`, with the same libraries. It needs no upload.
+
+1. Submit [`jcl/BCREST.jcl`](jcl/BCREST.jcl).
+2. When MVS asks for the tape (`IEF233A M 480,BC0001,,BCREST,C`), mount it on the Hercules console, on the drive of the message:
+
+       devinit 0480 /path/to/bc.het
+
+3. All seven steps must end with RC 0. Then try `BCPI` as above.
+
+### Notes
+
+From TSO, `SUBMIT` adds your user to a job. If you send a job through the card reader, add `USER=` and `PASSWORD=` to the job card.
+
+Both options create these data sets. For another prefix than `BC`, change `Q=BC` on the `PROC` statement of the job
 (the other jobs name `BC.*` and have to be changed too).
 
-| Member of `BC.XMI` | Data set | Contents |
+| Member of `BC.XMI`, tape file | Data set | Contents |
 |---|---|---|
-| `SRCC` | `BC.SRC.C`    | C source |
-| `SRCH` | `BC.SRC.H`    | headers |
-| `CNTL` | `BC.SRC.CNTL` | jobs: `BCPI`, `BCTEST`, `BCCOMP`, the test suite, `BCXMI`, `INSTALL`, `BCALLOC` |
-| `LOAD` | `BC.LOAD`     | load module `BC` |
-| `TESTB` | `BC.TEST.B`   | test suite, input |
-| `TESTE` | `BC.TEST.EXP` | test suite, expected output |
-| `DOC` | `BC.DOC`      | `README`, `COPYING` |
+| `SRCC`, 1 | `BC.SRC.C`    | C source |
+| `SRCH`, 2 | `BC.SRC.H`    | headers |
+| `CNTL`, 3 | `BC.SRC.CNTL` | jobs: `BCPI`, `BCTEST`, `BCCOMP`, the test suite, `BCXMI`, `INSTALL`, `BCALLOC` |
+| `LOAD`, 4 | `BC.LOAD`     | load module `BC` |
+| `TESTB`, 5 | `BC.TEST.B`   | test suite, input |
+| `TESTE`, 6 | `BC.TEST.EXP` | test suite, expected output |
+| `DOC`, 7 | `BC.DOC`      | `README`, `COPYING` |
 
 If a step ends with S913, the job's user may not write `BC.*` (RAKF). A job without a user may not either.
 
@@ -156,4 +173,4 @@ GNU bc is Copyright (C) 1991–2025 Free Software Foundation, Inc., and was writ
 MVS port by: Mathias Menzel-Nielsen
 
 The load module contains parts of PDPCLIB, which its authors have placed in the public domain. The source that belongs to
-the binary is in the same `bc.xmi`. If you pass it on, pass it on complete.
+the binary is in the same `bc.xmi` and on the same tape. If you pass them on, pass them on complete.
